@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kenali Diri — Angket Kepribadian Siswa</title>
+<style>
+  :root{
+    --bg:#F1F6F4; --card:#FFFFFF; --ink:#1E2D2B; --muted:#5C6F6C;
+    --primary:#12766D; --primary-soft:#DDEEEB; --amber:#F0A63A;
+    --san:#E9A23B; --kol:#D95B4E; --mel:#4E6FBE; --ple:#5AA46C;
+    --line:#DCE7E4; --radius:16px;
+    --display:"Avenir Next","Trebuchet MS","Segoe UI",system-ui,sans-serif;
+    --body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.55;min-height:100vh}
+  .wrap{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+  header.top{display:flex;align-items:center;gap:12px;padding:14px 0 20px}
+  .logo{width:44px;height:44px;border-radius:12px;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:-1px}
+  header.top h1{font-family:var(--display);font-size:20px;font-weight:800;letter-spacing:-.3px}
+  header.top p{font-size:12.5px;color:var(--muted)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:0 2px 10px rgba(18,60,55,.05)}
+  h2{font-family:var(--display);font-weight:800;font-size:24px;letter-spacing:-.4px;margin-bottom:6px}
+  .sub{color:var(--muted);font-size:14px;margin-bottom:20px}
+  label.f{display:block;font-size:13px;font-weight:700;margin:14px 0 5px;color:#2C403D}
+  input[type=text],input[type=number],input[type=date],select{
+    width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;font-size:15px;font-family:var(--body);background:#FBFDFC;color:var(--ink)}
+  input:focus,select:focus{outline:2px solid var(--primary);border-color:var(--primary)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+  @media(max-width:520px){.grid2{grid-template-columns:1fr}}
+  .pledge{margin-top:20px;background:var(--primary-soft);border-radius:12px;padding:16px;display:flex;gap:12px;align-items:flex-start}
+  .pledge input{width:20px;height:20px;margin-top:2px;accent-color:var(--primary);flex:none}
+  .pledge span{font-size:13.5px}
+  .note{margin-top:16px;border-left:4px solid var(--amber);background:#FEF6E8;padding:12px 14px;border-radius:0 10px 10px 0;font-size:13.5px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;cursor:pointer;
+    font-family:var(--display);font-weight:700;font-size:15px;padding:13px 24px;border-radius:12px;transition:transform .08s,background .15s}
+  .btn:active{transform:scale(.97)}
+  .btn-p{background:var(--primary);color:#fff}
+  .btn-p:hover{background:#0D5F58}
+  .btn-p:disabled{background:#A9C4C0;cursor:not-allowed}
+  .btn-o{background:#fff;color:var(--primary);border:1.5px solid var(--primary)}
+  .btn-a{background:var(--amber);color:#3B2A08}
+  .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;justify-content:space-between}
+  .hidden{display:none!important}
+
+  /* progress */
+  .prog{margin-bottom:18px}
+  .prog-top{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:7px}
+  .prog-bar{height:10px;background:#E2ECE9;border-radius:99px;overflow:hidden}
+  .prog-fill{height:100%;background:linear-gradient(90deg,var(--primary),#2AA396);border-radius:99px;transition:width .3s;width:0}
+
+  /* soal */
+  .q{padding:18px 0;border-bottom:1px dashed var(--line)}
+  .q:last-of-type{border-bottom:none}
+  .q-no{font-family:var(--display);font-weight:800;font-size:12px;color:var(--primary);letter-spacing:.6px}
+  .q-txt{font-size:16px;font-weight:600;margin:4px 0 12px}
+  .opts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  @media(max-width:520px){.opts{grid-template-columns:repeat(2,1fr)}}
+  .opt{border:1.5px solid var(--line);background:#FBFDFC;border-radius:10px;padding:10px 6px;text-align:center;cursor:pointer;transition:all .12s}
+  .opt b{display:block;font-size:14px}
+  .opt small{font-size:10.5px;color:var(--muted)}
+  .opt.sel{border-color:var(--primary);background:var(--primary);color:#fff}
+  .opt.sel small{color:#D7ECE9}
+  .warn{color:#B4462F;font-size:13px;font-weight:600;margin-top:10px;display:none}
+
+  /* hasil */
+  .result-head{text-align:center;margin-bottom:8px}
+  .type-badge{display:inline-block;font-family:var(--display);font-weight:800;font-size:26px;letter-spacing:-.5px;padding:10px 26px;border-radius:99px;color:#fff;margin:8px 0 4px}
+  .bars{margin:20px 0}
+  .bar-row{display:grid;grid-template-columns:96px 1fr 46px;align-items:center;gap:10px;margin-bottom:9px;font-size:13.5px}
+  .bar-row b{font-weight:700}
+  .bar-track{height:14px;background:#EDF3F1;border-radius:99px;overflow:hidden}
+  .bar-fill{height:100%;border-radius:99px;transition:width .6s}
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+  @media(max-width:600px){.duo{grid-template-columns:1fr}}
+  .mini{background:#F7FBFA;border:1px solid var(--line);border-radius:12px;padding:14px}
+  .mini h4{font-family:var(--display);font-size:13px;color:var(--muted);letter-spacing:.4px;text-transform:uppercase;margin-bottom:6px}
+  .mini p{font-size:14px}
+  .kompas-box{display:flex;justify-content:center;margin:10px 0 4px}
+  .legend{font-size:12px;color:var(--muted);text-align:center;margin-bottom:12px}
+  .kirim-status{margin-top:20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13.5px;font-weight:600;padding:12px 16px;border-radius:12px;background:#EEF7F5;color:#1E4A45;border:1px solid #CFE7E2;transition:all .3s}
+  .kirim-status.ok{background:#E6F7EE;color:#0F6B3E;border-color:#B9E7CC}
+  .kirim-status.fail{background:#FDF1E9;color:#95470F;border-color:#F3D6BA}
+  .kirim-spin{width:14px;height:14px;border-radius:50%;border:2.5px solid #1E4A4533;border-top-color:#1E4A45;animation:spin .8s linear infinite;flex:none}
+  .kirim-status.ok .kirim-spin,.kirim-status.fail .kirim-spin{display:none}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  ul.tight{padding-left:20px;font-size:14px}
+  ul.tight li{margin-bottom:4px}
+  .tip-card{background:#F7FBFA;border:1px solid var(--line);border-left:4px solid var(--primary);border-radius:0 12px 12px 0;padding:13px 15px;margin-bottom:10px}
+  .tip-card h5{font-family:var(--display);font-size:13.5px;margin-bottom:6px;color:#0D5F58}
+  .tip-card ol{padding-left:18px;font-size:13.5px}
+  .tip-card ol li{margin-bottom:3px}
+
+  /* ===== LAPORAN CETAK ===== */
+  #print-report{display:none}
+  @media print{
+    body *{visibility:hidden}
+    body{background:#fff}
+    #print-report,#print-report *{visibility:visible}
+    #print-report{display:block;position:absolute;left:0;top:0;width:100%;padding:24px 34px;font-size:12.5px;color:#111}
+    .pr-head{display:flex;justify-content:space-between;border-bottom:3px solid var(--primary);padding-bottom:10px;margin-bottom:14px}
+    .pr-head h1{font-family:var(--display);font-size:19px;color:var(--primary)}
+    .pr-head p{font-size:11px;color:#555}
+    .pr-id{width:100%;border-collapse:collapse;margin-bottom:14px}
+    .pr-id td{border:1px solid #CBD8D5;padding:5px 9px;font-size:11.5px}
+    .pr-id td.l{background:#EFF6F4;font-weight:700;width:130px}
+    .pr-sec{margin-bottom:12px;page-break-inside:avoid}
+    .pr-sec h3{font-family:var(--display);font-size:13.5px;color:var(--primary);border-left:4px solid var(--amber);padding-left:8px;margin-bottom:6px}
+    .pr-bars .bar-track{background:#EEE;height:11px}
+    .pr-bars .bar-row{margin-bottom:5px;font-size:11px}
+    .pr-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .pr-box{border:1px solid #D6E2DF;border-radius:8px;padding:9px 11px}
+    .pr-box h4{font-size:11.5px;margin-bottom:4px;color:#2C4A46}
+    .pr-box ul{padding-left:16px;font-size:11px}
+    .pr-box ul li{margin-bottom:2px}
+    .pr-foot{margin-top:16px;display:flex;justify-content:space-between;font-size:10.5px;color:#555;border-top:1px solid #CCC;padding-top:8px}
+    .ttd{text-align:center;font-size:11px}
+    .ttd .sp{height:52px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <header class="top">
+    <div class="logo">KD</div>
+    <div>
+      <h1>Kenali Diri</h1>
+      <p>Angket Kepribadian Siswa · Layanan Bimbingan &amp; Konseling</p>
+    </div>
+  </header>
+
+  <!-- ===== LAYAR 1: IDENTITAS ===== -->
+  <section class="card" id="screen-intro">
+    <h2>Halo! Yuk, kenali dirimu 👋</h2>
+    <p class="sub">Angket ini membantumu memahami tipe kepribadian, karakter, kelebihan, dan kekuranganmu — berdasarkan teori temperamen Hippocrates–Galenus (Florence Littauer) dan tipologi Hans J. Eysenck.</p>
+
+    <div class="grid2">
+      <div><label class="f">Nama Panggilan</label><input type="text" id="f-nama" placeholder="contoh: Rara" maxlength="30"></div>
+      <div><label class="f">Kelas</label><input type="text" id="f-kelas" placeholder="contoh: 8B" maxlength="10"></div>
+      <div><label class="f">Nomor Absen</label><input type="number" id="f-absen" placeholder="contoh: 17" min="1" max="60"></div>
+      <div><label class="f">Tanggal Pelaksanaan</label><input type="date" id="f-tgl"></div>
+    </div>
+
+    <div class="note">
+      <b>Sebelum mulai, ingat ya:</b> tidak ada jawaban benar atau salah. Ini bukan ulangan dan tidak dinilai. Jawablah sesuai <b>keadaan dirimu yang sebenarnya</b>, bukan seperti yang kamu inginkan atau yang dianggap baik oleh orang lain. Hasilmu bersifat rahasia dan hanya dibaca oleh Guru BK untuk membantumu berkembang.
+    </div>
+
+    <div class="pledge">
+      <input type="checkbox" id="f-setuju">
+      <span><b>Janji Jujur:</b> Saya bersedia mengisi angket ini dengan sadar, tanpa paksaan, dan sesuai keadaan diri saya yang sebenarnya.</span>
+    </div>
+
+    <div class="btn-row" style="justify-content:flex-end">
+      <button class="btn btn-p" id="btn-mulai">Mulai Mengisi →</button>
+    </div>
+  </section>
+
+  <!-- ===== LAYAR 2: SOAL ===== -->
+  <section class="card hidden" id="screen-quiz">
+    <div class="prog">
+      <div class="prog-top"><span id="prog-label">Halaman 1 dari 9</span><span id="prog-count">0/45 terjawab</span></div>
+      <div class="prog-bar"><div class="prog-fill" id="prog-fill"></div></div>
+    </div>
+    <div id="q-container"></div>
+    <p class="warn" id="q-warn">Jawab dulu semua pernyataan di halaman ini, ya.</p>
+    <div class="btn-row">
+      <button class="btn btn-o" id="btn-prev">← Kembali</button>
+      <button class="btn btn-p" id="btn-next">Lanjut →</button>
+    </div>
+  </section>
+
+  <!-- ===== LAYAR 3: HASIL ===== -->
+  <section class="card hidden" id="screen-result">
+    <div class="result-head">
+      <p class="sub" style="margin-bottom:2px" id="r-salam"></p>
+      <div class="type-badge" id="r-badge"></div>
+      <p class="sub" id="r-sekunder"></p>
+    </div>
+
+    <div class="bars" id="r-bars"></div>
+
+    <div class="kompas-box" id="r-kompas"></div>
+    <p class="legend">Kompas Kepribadian (tipologi Eysenck): posisi titik menunjukkan kecenderungan arah energi dan kestabilan emosimu.</p>
+
+    <div class="duo">
+      <div class="mini"><h4>Arah Energi</h4><p id="r-ei"></p></div>
+      <div class="mini"><h4>Kestabilan Emosi</h4><p id="r-stab"></p></div>
+    </div>
+
+    <div class="mini" style="margin-top:14px"><h4>Sekilas Tentang Kamu</h4><p id="r-desc"></p></div>
+    <div class="mini" style="margin-top:10px"><h4>Mengenal Dirimu Lebih Dalam</h4><p id="r-desc2"></p></div>
+
+    <div class="duo">
+      <div class="mini"><h4>💪 Kelebihanmu</h4><ul class="tight" id="r-plus"></ul></div>
+      <div class="mini"><h4>🌱 Yang Perlu Dikembangkan</h4><ul class="tight" id="r-minus"></ul></div>
+    </div>
+
+    <h4 style="font-family:var(--display);font-size:15px;margin:22px 0 10px">🛠️ Langkah Kecil untuk Berkembang</h4>
+    <div id="r-tips"></div>
+
+    <div class="mini" style="margin-top:16px;background:linear-gradient(135deg,var(--primary-soft),#fff);border:1.5px solid var(--primary)">
+      <h4>✨ Pesan Untukmu</h4><p id="r-motivasi" style="font-style:italic"></p>
+    </div>
+
+    <div class="kirim-status" id="kirim-status">
+      <span class="kirim-spin"></span><span id="kirim-txt">Menyimpan hasilmu ke sistem BK…</span>
+      <button class="btn btn-a hidden" id="btn-retry" style="padding:7px 14px;font-size:12.5px;margin-left:auto">🔄 Coba Kirim Ulang</button>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-o" id="btn-ulang">Isi Ulang</button>
+      <button class="btn btn-p" id="btn-print">🖨️ Cetak Laporan PDF Lengkap</button>
+    </div>
+  </section>
+</div>
+
+<!-- ===== LAPORAN CETAK ===== -->
+<div id="print-report"></div>
+
+<script>
+/* =========================================================
+   INSTRUMEN — 45 butir, skala 4 tingkat (SS=4, S=3, TS=2, STS=1)
+   S=Sanguinis K=Koleris M=Melankolis P=Plegmatis (Littauer, 25)
+   E=Ekstraversi (Eysenck, 6; r=skor dibalik)  N=Neurotisisme (6)
+   L=Lie/Skala Kejujuran (adaptasi EPI Eysenck, 8)
+========================================================= */
+const ITEMS=[
+ {c:"S",t:"Saya suka bercerita dan bikin teman-teman ketawa."},
+ {c:"M",t:"Saya suka mengerjakan tugas dengan rapi, sampai hal kecil pun saya perhatikan."},
+ {c:"E",t:"Saya lebih semangat kalau melakukan sesuatu rame-rame."},
+ {c:"K",t:"Saya suka jadi pemimpin saat kerja kelompok."},
+ {c:"L",t:"Saya tidak pernah bohong sama sekali, walau cuma sedikit."},
+ {c:"P",t:"Saya tetap tenang walau di sekitar saya lagi ribut atau heboh."},
+ {c:"N",t:"Saya jadi gugup atau cemas kalau mau ulangan atau ujian."},
+ {c:"S",t:"Saya gampang kenalan dan cepat akrab sama orang baru."},
+ {c:"M",t:"Saya suka bikin jadwal atau daftar sebelum mulai mengerjakan sesuatu."},
+ {c:"K",t:"Saya berani mengambil keputusan dengan cepat."},
+ {c:"E",t:"Saya lebih nyaman sendirian atau cuma sama beberapa teman dekat saja.",r:1},
+ {c:"P",t:"Saya lebih memilih mengalah supaya tidak terjadi pertengkaran."},
+ {c:"L",t:"Saya selalu menepati janji saya, tanpa kecuali."},
+ {c:"N",t:"Perasaan (mood) saya gampang berubah-ubah."},
+ {c:"S",t:"Saya senang jadi pusat perhatian di kelas."},
+ {c:"K",t:"Saya jadi kesal kalau ada teman yang kerjanya lambat."},
+ {c:"M",t:"Saya sering kepikiran terus soal kesalahan yang pernah saya buat."},
+ {c:"E",t:"Biasanya saya yang lebih dulu memulai obrolan."},
+ {c:"P",t:"Teman-teman kenal saya sebagai orang yang sabar."},
+ {c:"L",t:"Saya tidak pernah marah sama siapa pun."},
+ {c:"N",t:"Saya gampang tersinggung kalau diledek atau dikerjain teman."},
+ {c:"S",t:"Saya semangat coba hal baru, walau kadang jadi tidak selesai."},
+ {c:"K",t:"Saya suka pasang target dan berusaha keras buat mencapainya."},
+ {c:"M",t:"Perasaan saya gampang tersentuh oleh omongan orang lain."},
+ {c:"E",t:"Habis beraktivitas rame-rame, saya butuh waktu sendirian dulu supaya tenaga saya pulih.",r:1},
+ {c:"P",t:"Saya nyaman mendengarkan cerita teman tanpa banyak memotong."},
+ {c:"L",t:"Saya selalu mengumpulkan tugas tepat waktu, tidak pernah telat."},
+ {c:"N",t:"Saya kadang susah tidur karena kepikiran sesuatu."},
+ {c:"S",t:"Saya lebih suka suasana yang rame daripada yang sepi."},
+ {c:"K",t:"Saya berani mempertahankan pendapat saya, walau beda dengan orang lain."},
+ {c:"M",t:"Saya ingin hasil kerja saya sempurna, walaupun jadi butuh waktu lama."},
+ {c:"E",t:"Saya senang ikut banyak kegiatan di sekolah."},
+ {c:"P",t:"Saya suka suasana yang tenang dan tidak buru-buru."},
+ {c:"L",t:"Saya tidak pernah merasa iri sama teman."},
+ {c:"N",t:"Saya jadi gugup kalau harus tampil di depan kelas."},
+ {c:"S",t:"Saya cepat lupa sama kesedihan dan balik ceria lagi."},
+ {c:"K",t:"Saya lebih suka mengatur daripada diatur orang lain."},
+ {c:"M",t:"Saya suka merenung dan memikirkan sesuatu dalam-dalam."},
+ {c:"E",t:"Saya lebih suka menulis perasaan saya daripada cerita langsung ke orang.",r:1},
+ {c:"P",t:"Saya tidak gampang panik kalau lagi menghadapi masalah."},
+ {c:"L",t:"Saya selalu memperhatikan penjelasan guru dari awal sampai selesai, tidak pernah melamun."},
+ {c:"N",t:"Saya cepat merasa khawatir walaupun masalahnya kecil."},
+ {c:"S",t:"Saya sering ngomong dulu, baru mikir belakangan."},
+ {c:"L",t:"Saya tidak pernah mengeluh soal apa pun."},
+ {c:"L",t:"Saya selalu langsung membantu orang lain, tidak pernah merasa malas."}
+];
+const OPTS=[{v:4,b:"SS",s:"Sangat Sesuai"},{v:3,b:"S",s:"Sesuai"},{v:2,b:"TS",s:"Tidak Sesuai"},{v:1,b:"STS",s:"Sangat Tidak Sesuai"}];
+
+/* ===== Pustaka deskripsi tipe (Littauer, Personality Plus) ===== */
+const TIPE={
+ S:{nama:"Sanguinis",julukan:"Si Populer yang Ceria",warna:"var(--san)",hex:"#E9A23B",
+  desc:"Kamu adalah pribadi yang hangat, ceria, dan penuh energi. Kamu senang bergaul, pandai bercerita, dan kehadiranmu membuat suasana jadi hidup. Kamu belajar paling baik lewat interaksi, diskusi, dan kegiatan yang menyenangkan.",
+  desc2:"Kalau ditelusuri lebih dalam, semangatmu itu datang dari kebutuhan untuk terhubung dengan orang lain — kamu mendapat energi dari perhatian, obrolan, dan suasana yang hidup. Itu sebabnya kamu paling bersinar saat ada teman di sekitarmu, dan bisa terasa \"kosong\" kalau harus sendirian terlalu lama. Kelihatan cerianya kamu bukan berarti kamu tidak punya masalah — kamu hanya cepat memilih untuk fokus ke hal yang menyenangkan. Ini kekuatan besar, asal kamu juga belajar berhenti sejenak untuk memikirkan sesuatu dengan lebih dalam sebelum bertindak.",
+  karakter:["Ceria dan optimis","Mudah bergaul dan komunikatif","Spontan dan ekspresif","Antusias pada hal baru","Emosinya tampak dan mudah dibaca"],
+  plus:["Pandai berbicara dan bercerita","Mudah berteman dan disukai banyak orang","Kreatif dan penuh ide","Cepat bangkit dari kesedihan","Membawa semangat dalam kelompok","Berani tampil di depan umum"],
+  minus:["Kurang teliti pada detail","Mudah bosan dan sulit menuntaskan tugas","Kadang berbicara sebelum berpikir","Mudah lupa (janji, barang, tugas)","Sulit mengatur waktu","Kurang suka aturan yang kaku"],
+  tips:[
+   {judul:"Supaya tugas tidak berhenti di tengah jalan",langkah:["Pecah tugas besar jadi beberapa bagian kecil, kerjakan satu per satu.","Pasang alarm atau pengingat setiap kali mulai mengerjakan sesuatu.","Kasih hadiah kecil untuk dirimu sendiri tiap satu bagian selesai — supaya makin semangat lanjut."]},
+   {judul:"Supaya tidak keceplosan atau salah ngomong",langkah:["Sebelum bicara, tarik napas dan hitung sampai tiga dulu di dalam hati.","Latih kalimat 'berhenti dulu, dengar dulu' saat teman sedang bicara.","Kalau sudah terlanjur salah ngomong, jangan takut minta maaf — itu bukan hal memalukan."]},
+   {judul:"Supaya tidak gampang lupa",langkah:["Tulis semua tugas dan janji di satu buku catatan atau aplikasi khusus.","Cek catatan itu setiap pagi dan malam hari.","Minta tolong teman atau orang tua mengingatkan kalau ada hal penting."]}],
+  motivasi:"Dunia butuh orang yang bisa mencairkan suasana sepertimu. Semangatmu itu menular — jangan pernah malu untuk jadi ceria. Kamu hanya perlu satu kebiasaan kecil: berhenti sejenak sebelum melangkah, supaya energimu sampai ke tujuan, bukan cuma jadi keramaian sesaat.",
+  belajar:"Belajar kelompok, diskusi, presentasi, permainan, dan suasana yang variatif.",
+  peran:"MC/pembawa acara, humas kelas, seksi acara, tim kreatif, penampil seni."},
+ K:{nama:"Koleris",julukan:"Si Kuat yang Tegas",warna:"var(--kol)",hex:"#D95B4E",
+  desc:"Kamu adalah pribadi yang tegas, berkemauan kuat, dan berorientasi pada tujuan. Kamu suka memimpin, cepat mengambil keputusan, dan pantang menyerah. Tantangan justru membuatmu bersemangat.",
+  desc2:"Kekuatanmu berakar dari rasa percaya diri terhadap kemampuanmu sendiri, dan itu membuatmu tidak takut mengambil alih keadaan saat orang lain masih ragu. Kamu berpikir dengan cara yang lurus ke tujuan — kalau sudah tahu caranya, kamu ingin langsung jalan, bukan berlama-lama membahas. Sisi ini membuatmu jadi penggerak yang hebat, tapi juga kadang membuatmu lupa bahwa orang di sekitarmu punya kecepatan dan perasaan yang berbeda darimu. Belajar memperlambat langkah sedikit justru akan membuat kepemimpinanmu makin dipercaya.",
+  karakter:["Tegas dan percaya diri","Berjiwa pemimpin","Berorientasi target dan hasil","Cepat bertindak dan memutuskan","Mandiri dan pekerja keras"],
+  plus:["Mampu memimpin dan mengorganisir","Berani mengambil keputusan","Gigih mencapai target","Tidak mudah menyerah","Praktis dan cepat menyelesaikan masalah","Berani menyampaikan pendapat"],
+  minus:["Kurang sabar terhadap orang yang lambat","Kadang terkesan memaksa atau mendominasi","Sulit menerima pendapat berbeda","Kurang peka terhadap perasaan orang lain","Mudah tersulut jika dihalangi","Sulit meminta maaf atau mengakui salah"],
+  tips:[
+   {judul:"Supaya lebih sabar sama teman yang lebih lambat",langkah:["Ingatkan diri sendiri: setiap orang punya kecepatan belajar yang beda, itu wajar.","Sebelum menegur, tanya dulu \"ada yang bisa aku bantu?\" bukan langsung menyalahkan.","Hitung sampai lima dulu sebelum bereaksi saat merasa kesal."]},
+   {judul:"Supaya pendapat orang lain juga didengar",langkah:["Latih kebiasaan bertanya \"menurutmu gimana?\" sebelum memutuskan sendiri.","Coba diam dan dengarkan sampai selesai, baru boleh menanggapi.","Sadari bahwa mendengar pendapat lain bukan tanda kamu lemah, tapi tanda kamu pemimpin yang matang."]},
+   {judul:"Supaya lebih peka sama perasaan teman",langkah:["Setelah menyelesaikan tugas, coba tanyakan perasaan anggota timmu.","Perhatikan ekspresi wajah teman — kalau terlihat kecewa, tanyakan langsung.","Latih mengucapkan 'terima kasih' dan 'maaf' dengan tulus."]}],
+  motivasi:"Ketegasanmu adalah anugerah — dunia butuh orang berani mengambil keputusan sepertimu. Pemimpin yang paling dikagumi bukan yang paling keras, tapi yang tahu kapan harus mendengar. Latih itu, dan orang-orang akan mengikutimu bukan karena takut, tapi karena percaya.",
+  belajar:"Target yang jelas, tantangan, kompetisi sehat, dan kesempatan memimpin proyek.",
+  peran:"Ketua kelas/OSIS, kapten tim, koordinator kegiatan, ketua kelompok."},
+ M:{nama:"Melankolis",julukan:"Si Sempurna yang Teliti",warna:"var(--mel)",hex:"#4E6FBE",
+  desc:"Kamu adalah pribadi yang mendalam, teliti, dan penuh pertimbangan. Kamu suka keteraturan, berpikir analitis, dan menghargai kualitas. Perasaanmu halus dan kamu setia pada orang-orang terdekat.",
+  desc2:"Kedalaman berpikirmu membuatmu melihat detail yang sering dilewatkan orang lain, dan itu sebabnya hasil kerjamu biasanya berkualitas. Tapi kedalaman yang sama juga bisa membuatmu terjebak memikirkan sesuatu terlalu lama — baik itu rencana, kesalahan, maupun kata-kata orang lain. Kamu punya standar tinggi untuk dirimu sendiri, dan itu bagus sebagai pendorong, tapi jangan sampai membuatmu merasa tidak pernah cukup baik. Kamu boleh berhenti sejenak dan mengakui bahwa usahamu sudah berarti, bahkan sebelum semuanya sempurna.",
+  karakter:["Teliti dan perfeksionis","Analitis dan mendalam","Terjadwal dan teratur","Perasa dan berhati halus","Setia dan serius"],
+  plus:["Sangat teliti dan rapi","Pandai menganalisis dan merencanakan","Bertanggung jawab pada tugas","Kreatif dalam seni dan tulisan","Setia kawan dan bisa dipercaya","Standar kerja tinggi"],
+  minus:["Mudah cemas dan khawatir berlebihan","Terlalu keras menilai diri sendiri","Sulit puas — perfeksionis","Mudah tersinggung dan lama menyimpan perasaan","Kadang murung dan menarik diri","Lambat memutuskan karena terlalu banyak pertimbangan"],
+  tips:[
+   {judul:"Supaya tidak terlalu cemas",langkah:["Saat mulai khawatir, tulis dulu apa yang kamu takutkan di kertas — sering kali terasa lebih ringan setelah ditulis.","Latih napas pelan: tarik napas 4 detik, tahan 4 detik, buang 4 detik.","Ingatkan diri: satu kesalahan kecil tidak menghapus semua usaha baikmu."]},
+   {judul:"Supaya tidak terlalu keras sama diri sendiri",langkah:["Setiap selesai mengerjakan sesuatu, sebutkan satu hal yang sudah kamu lakukan dengan baik.","Ganti kalimat \"aku harus sempurna\" menjadi \"aku sudah berusaha, dan itu cukup.\"","Cerita ke orang yang kamu percaya (orang tua, sahabat, atau guru BK) kalau perasaanmu sedang berat — jangan dipendam sendirian."]},
+   {judul:"Supaya tidak berlama-lama menunda keputusan",langkah:["Beri dirimu batas waktu, misalnya 10 menit, untuk memutuskan hal-hal kecil.","Ingat: keputusan yang cukup baik dan diambil tepat waktu, lebih berguna daripada keputusan sempurna yang terlambat.","Latih mengerjakan draf kasar dulu, baru disempurnakan belakangan."]}],
+  motivasi:"Ketelitian dan kepekaanmu adalah kekuatan yang langka. Kamu tidak perlu sempurna untuk berharga — usahamu yang sungguh-sungguh sudah cukup istimewa. Pelan-pelan saja, kamu sedang berjalan menuju versi terbaik dari dirimu, bukan menuju kesempurnaan yang tidak pernah ada.",
+  belajar:"Suasana tenang, materi terstruktur, waktu berpikir yang cukup, dan penjelasan mendalam.",
+  peran:"Sekretaris, bendahara, tim karya ilmiah, desainer, penulis, editor mading."},
+ P:{nama:"Plegmatis",julukan:"Si Damai yang Tenang",warna:"var(--ple)",hex:"#5AA46C",
+  desc:"Kamu adalah pribadi yang tenang, sabar, dan menyejukkan. Kamu mudah menyesuaikan diri, pandai mendengarkan, dan menjadi penengah saat teman-teman berselisih. Kehadiranmu membuat orang lain nyaman.",
+  desc2:"Ketenanganmu bukan berarti kamu tidak punya keinginan atau pendapat — kamu hanya lebih memilih menjaga suasana tetap damai daripada memaksakan diri. Ini membuatmu jadi tempat yang aman bagi banyak orang untuk bercerita. Tantangannya, kadang kamu jadi terlalu sering mengalah sampai kebutuhanmu sendiri terlupakan, atau menunda sesuatu karena merasa \"nanti juga selesai.\" Kamu berhak untuk didengar juga — dan dunia butuh ketenanganmu digabung dengan sedikit keberanian untuk bergerak lebih dulu.",
+  karakter:["Tenang dan santai","Sabar dan tidak mudah marah","Pendengar yang baik","Cinta damai, menghindari konflik","Konsisten dan mudah diajak kerja sama"],
+  plus:["Sabar dan stabil emosinya","Pandai mendengarkan dan menenangkan","Bisa diterima semua kelompok","Penengah yang baik saat ada konflik","Tekun mengerjakan hal rutin","Tidak mudah panik"],
+  minus:["Kurang inisiatif dan cenderung menunggu","Suka menunda pekerjaan","Terkesan kurang bersemangat","Sulit menolak (tidak enakan)","Menghindari masalah daripada menyelesaikannya","Kurang berani menyampaikan keinginan sendiri"],
+  tips:[
+   {judul:"Supaya tidak menunda-nunda pekerjaan",langkah:["Mulai tugas dari bagian yang paling mudah dulu, supaya tidak terasa berat.","Tetapkan waktu mulai yang pasti, misalnya \"setiap pulang sekolah jam 4 sore.\"","Cerita ke teman kapan kamu akan mulai mengerjakan — supaya ada yang mengingatkan."]},
+   {judul:"Supaya berani menyampaikan pendapat",langkah:["Latih dari hal kecil dulu, misalnya memilih tempat makan atau judul tugas kelompok.","Gunakan kalimat sederhana: \"menurutku begini, gimana kalau kita coba?\"","Ingat: diam bukan berarti aman, kadang pendapatmu justru yang paling dibutuhkan."]},
+   {judul:"Supaya berani bilang \"tidak\" kalau memang keberatan",langkah:["Latih kalimat: \"maaf, aku belum bisa bantu itu sekarang.\"","Ingat, menolak sesuatu yang memberatkanmu bukan berarti kamu tidak baik.","Mulai dari menolak hal-hal kecil dulu, supaya makin terbiasa."]}],
+  motivasi:"Ketenanganmu adalah kekuatan yang jarang dimiliki orang — kamu membuat orang lain merasa aman di dekatmu. Sekarang saatnya berlatih satu hal: percaya bahwa suaramu juga penting untuk didengar. Dunia yang damai butuh orang tenang sepertimu yang berani melangkah.",
+  belajar:"Suasana tenang tanpa tekanan, instruksi jelas, pendampingan bertahap, dan apresiasi.",
+  peran:"Penengah/mediator, notulis, seksi kerohanian/sosial, pendamping teman sebaya."}
+};
+
+/* ===== State ===== */
+let answers=new Array(45).fill(0), page=0, ident={};
+const PER=5, PAGES=9;
+const $=id=>document.getElementById(id);
+
+document.addEventListener("DOMContentLoaded",()=>{
+  $("f-tgl").valueAsDate=new Date();
+  $("btn-mulai").onclick=mulai;
+  $("btn-prev").onclick=()=>{if(page>0){page--;renderPage();}else{swap("screen-quiz","screen-intro");}};
+  $("btn-next").onclick=nextPage;
+  $("btn-ulang").onclick=()=>{if(confirm("Yakin ingin mengisi ulang dari awal?"))location.reload();};
+  $("btn-print").onclick=()=>window.print();
+  $("btn-retry").onclick=kirimKeGS;
+});
+
+function swap(a,b){$(a).classList.add("hidden");$(b).classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});}
+
+function mulai(){
+  const n=$("f-nama").value.trim(),k=$("f-kelas").value.trim(),a=$("f-absen").value.trim(),t=$("f-tgl").value;
+  if(!n||!k||!a||!t){alert("Lengkapi dulu nama panggilan, kelas, nomor absen, dan tanggal ya.");return;}
+  if(!$("f-setuju").checked){alert("Centang dulu 'Janji Jujur' sebagai tanda kesediaanmu mengisi dengan sebenarnya.");return;}
+  ident={n,k:k.toUpperCase(),a,t};
+  swap("screen-intro","screen-quiz");renderPage();
+}
+
+function renderPage(){
+  const box=$("q-container");box.innerHTML="";$("q-warn").style.display="none";
+  const start=page*PER;
+  for(let i=start;i<start+PER;i++){
+    const it=ITEMS[i];
+    const div=document.createElement("div");div.className="q";
+    div.innerHTML=`<div class="q-no">PERNYATAAN ${i+1} / 45</div><div class="q-txt">${it.t}</div>`;
+    const opts=document.createElement("div");opts.className="opts";
+    OPTS.forEach(o=>{
+      const b=document.createElement("div");b.className="opt"+(answers[i]===o.v?" sel":"");
+      b.innerHTML=`<b>${o.b}</b><small>${o.s}</small>`;
+      b.onclick=()=>{answers[i]=o.v;renderPage();};
+      opts.appendChild(b);
+    });
+    div.appendChild(opts);box.appendChild(div);
+  }
+  const done=answers.filter(v=>v>0).length;
+  $("prog-label").textContent=`Halaman ${page+1} dari ${PAGES}`;
+  $("prog-count").textContent=`${done}/45 terjawab`;
+  $("prog-fill").style.width=(done/45*100)+"%";
+  $("btn-next").textContent=page===PAGES-1?"Lihat Hasil ✨":"Lanjut →";
+}
+
+function nextPage(){
+  const start=page*PER;
+  for(let i=start;i<start+PER;i++)if(!answers[i]){$("q-warn").style.display="block";return;}
+  if(page<PAGES-1){page++;renderPage();}else finish();
+}
+
+/* ===== Skoring ===== */
+function score(ans){
+  const sum={S:0,K:0,M:0,P:0,E:0,N:0,L:0},cnt={S:0,K:0,M:0,P:0,E:0,N:0,L:0};
+  ITEMS.forEach((it,i)=>{let v=ans[i];if(it.r)v=5-v;sum[it.c]+=v;cnt[it.c]++;});
+  const pct=c=>Math.round((sum[c]-cnt[c])/(3*cnt[c])*100);
+  const temp={S:pct("S"),K:pct("K"),M:pct("M"),P:pct("P")};
+  const order=Object.keys(temp).sort((a,b)=>temp[b]-temp[a]);
+  const ePct=pct("E"), stabPct=100-pct("N");
+  const ei=ePct>=55?"Ekstrovert":ePct<=45?"Introvert":"Ambivert";
+  const st=stabPct>=55?"Stabil":stabPct<=45?"Kurang Stabil":"Cukup Stabil";
+  let exp=null;
+  if(ei!=="Ambivert"&&st!=="Cukup Stabil"){
+    exp=(ei==="Ekstrovert")?(st==="Stabil"?"S":"K"):(st==="Stabil"?"P":"M");
+  }
+  const kons=exp?(exp===order[0]?"Selaras":exp===order[1]?"Cukup selaras":"Berbeda"):"Netral";
+  const lie=sum.L; // 8–32
+  const lieKat=lie<=16?"Wajar":lie<=24?"Cenderung menampilkan diri baik":"Perlu konfirmasi";
+  return{temp,order,dom:order[0],sec:order[1],ePct,stabPct,ei,st,exp,kons,lie,lieKat};
+}
+
+/* ===================================================================
+   PENGATURAN PENGIRIMAN OTOMATIS KE GOOGLE SHEETS
+   Tempel "Web app URL" dari skrip Apps Script (lihat file JembatanKenaliDiri.gs)
+   di antara tanda kutip berikut. Kosongkan ("") jika belum ingin memakai fitur ini —
+   siswa tetap bisa mengisi seperti biasa dan memakai kode cadangan secara manual.
+=================================================================== */
+const GS_URL = "https://script.google.com/macros/s/AKfycbxnVDr71taYOeiVY9l-FlqnIbHoAXYPmmY4nmG02LKy1L-VNIO_NpUUn7Cvuz-8vK-u/exec";
+
+/* ===== Kirim otomatis ke Google Sheets (via Apps Script) ===== */
+function kirimKeGS(){
+  const st=$("kirim-status"),txt=$("kirim-txt"),rt=$("btn-retry");
+  st.className="kirim-status";rt.classList.add("hidden");
+  txt.textContent="Menyimpan hasilmu ke sistem BK…";
+  const payload={n:ident.n,k:ident.k,a:ident.a,t:ident.t,j:answers.join(",")};
+  if(!GS_URL){
+    st.className="kirim-status fail";
+    txt.textContent="⚠️ Sistem penyimpanan otomatis belum aktif. Beri tahu Guru BK-mu ya.";
+    unduhCadangan(payload);
+    return;
+  }
+  fetch(GS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)})
+    .then(res=>res.json())
+    .then(res=>{
+      if(res&&res.status==="ok"){
+        st.className="kirim-status ok";
+        txt.textContent="✅ Hasilmu sudah otomatis tersimpan ke sistem Guru BK. Kamu tidak perlu melakukan apa-apa lagi.";
+      }else{throw new Error(res&&res.message||"Gagal");}
+    })
+    .catch(()=>{
+      st.className="kirim-status fail";
+      txt.textContent="⚠️ Pengiriman gagal, sepertinya koneksi internet bermasalah. Jangan khawatir — salinan hasilmu sudah otomatis tersimpan sebagai berkas cadangan di folder Downloads perangkat ini. Serahkan berkas itu ke Guru BK, atau coba kirim ulang.";
+      rt.classList.remove("hidden");
+      unduhCadangan(payload);
+    });
+}
+
+/* Simpan cadangan otomatis ke folder Downloads siswa — tanpa perlu tindakan apa pun dari siswa */
+let _cadanganTersimpan=false;
+function unduhCadangan(payload){
+  if(_cadanganTersimpan)return; // cukup sekali per sesi, hindari unduhan berulang saat retry
+  _cadanganTersimpan=true;
+  try{
+    const isi=JSON.stringify({...payload,_dibuat:new Date().toISOString()},null,2);
+    const blob=new Blob([isi],{type:"application/json"});
+    const bersih=s=>String(s).replace(/[^a-zA-Z0-9-]+/g,"-");
+    const namaFile=`cadangan-kepribadian_${bersih(ident.n)}_${bersih(ident.k)}_${bersih(ident.t)}.json`;
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);a.download=namaFile;a.click();
+  }catch(e){/* jika unduhan diblokir browser, biarkan; status kegagalan tetap tampil ke siswa */}
+}
+
+function tglIndo(t){
+  const bln=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+  const d=new Date(t+"T00:00:00");return d.getDate()+" "+bln[d.getMonth()]+" "+d.getFullYear();
+}
+/* Menyaring karakter HTML dari data yang diketik pengguna (nama/kelas/absen)
+   sebelum disisipkan ke innerHTML, supaya tidak bisa disalahgunakan sebagai kode. */
+function escHtml(s){
+  return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function kompasSVG(ePct,stabPct,hex,w){
+  const s=w||300, m=34, inner=s-2*m;
+  const x=m+ePct/100*inner, y=m+stabPct/100*inner; // atas = labil, bawah = stabil
+  return `<svg width="${s}" height="${s}" viewBox="0 0 ${s} ${s}" xmlns="http://www.w3.org/2000/svg" style="max-width:100%">
+   <rect x="${m}" y="${m}" width="${inner/2}" height="${inner/2}" fill="#4E6FBE22"/>
+   <rect x="${m+inner/2}" y="${m}" width="${inner/2}" height="${inner/2}" fill="#D95B4E22"/>
+   <rect x="${m}" y="${m+inner/2}" width="${inner/2}" height="${inner/2}" fill="#5AA46C22"/>
+   <rect x="${m+inner/2}" y="${m+inner/2}" width="${inner/2}" height="${inner/2}" fill="#E9A23B22"/>
+   <rect x="${m}" y="${m}" width="${inner}" height="${inner}" fill="none" stroke="#B8CCC8" stroke-width="1.5"/>
+   <line x1="${m+inner/2}" y1="${m}" x2="${m+inner/2}" y2="${m+inner}" stroke="#B8CCC8" stroke-width="1"/>
+   <line x1="${m}" y1="${m+inner/2}" x2="${m+inner}" y2="${m+inner/2}" stroke="#B8CCC8" stroke-width="1"/>
+   <text x="${m+inner*.25}" y="${m+16}" text-anchor="middle" font-size="11" font-weight="700" fill="#4E6FBE">MELANKOLIS</text>
+   <text x="${m+inner*.75}" y="${m+16}" text-anchor="middle" font-size="11" font-weight="700" fill="#D95B4E">KOLERIS</text>
+   <text x="${m+inner*.25}" y="${m+inner-8}" text-anchor="middle" font-size="11" font-weight="700" fill="#5AA46C">PLEGMATIS</text>
+   <text x="${m+inner*.75}" y="${m+inner-8}" text-anchor="middle" font-size="11" font-weight="700" fill="#E9A23B">SANGUINIS</text>
+   <text x="${s/2}" y="${m-14}" text-anchor="middle" font-size="10.5" fill="#5C6F6C">EMOSI KURANG STABIL (LABIL)</text>
+   <text x="${s/2}" y="${s-8}" text-anchor="middle" font-size="10.5" fill="#5C6F6C">EMOSI STABIL</text>
+   <text x="${m-22}" y="${s/2}" text-anchor="middle" font-size="10.5" fill="#5C6F6C" transform="rotate(-90 ${m-22} ${s/2})">INTROVERT</text>
+   <text x="${s-m+22}" y="${s/2}" text-anchor="middle" font-size="10.5" fill="#5C6F6C" transform="rotate(90 ${s-m+22} ${s/2})">EKSTROVERT</text>
+   <circle cx="${x}" cy="${y}" r="9" fill="${hex}" stroke="#fff" stroke-width="3"/>
+  </svg>`;
+}
+
+/* ===== Hasil ===== */
+function finish(){
+  const r=score(answers);
+  const D=TIPE[r.dom],S2=TIPE[r.sec];
+  swap("screen-quiz","screen-result");
+  $("r-salam").textContent=`Hai ${ident.n}, tipe kepribadian dominanmu adalah…`;
+  const bd=$("r-badge");bd.textContent=D.nama.toUpperCase()+" — "+D.julukan;bd.style.background=D.warna;
+  $("r-sekunder").innerHTML=`dengan tipe pendukung <b style="color:${S2.hex}">${S2.nama}</b> (${S2.julukan})`;
+  const label={S:"Sanguinis",K:"Koleris",M:"Melankolis",P:"Plegmatis"};
+  const col={S:"var(--san)",K:"var(--kol)",M:"var(--mel)",P:"var(--ple)"};
+  $("r-bars").innerHTML=r.order.map(c=>`<div class="bar-row"><b>${label[c]}</b><div class="bar-track"><div class="bar-fill" style="width:${r.temp[c]}%;background:${col[c]}"></div></div><span>${r.temp[c]}%</span></div>`).join("");
+  $("r-kompas").innerHTML=kompasSVG(r.ePct,r.stabPct,D.hex,320);
+  $("r-ei").innerHTML=`<b>${r.ei}</b> (${r.ePct}%). `+(r.ei==="Ekstrovert"?"Energimu tumbuh saat bersama orang lain.":r.ei==="Introvert"?"Energimu pulih saat menyendiri atau bersama sedikit teman dekat.":"Kamu luwes: nyaman di keramaian maupun saat sendiri.");
+  $("r-stab").innerHTML=`<b>${r.st}</b> (${r.stabPct}%). `+(r.st==="Stabil"?"Kamu cenderung tenang dalam menghadapi tekanan.":r.st==="Kurang Stabil"?"Perasaanmu sensitif — wajar di masa remaja, dan bisa dilatih dengan mengelola emosi.":"Emosimu cukup terkendali dalam kebanyakan situasi.");
+  $("r-desc").textContent=D.desc;
+  $("r-desc2").textContent=D.desc2;
+  $("r-plus").innerHTML=D.plus.map(x=>`<li>${x}</li>`).join("");
+  $("r-minus").innerHTML=D.minus.map(x=>`<li>${x}</li>`).join("");
+  $("r-tips").innerHTML=D.tips.map(tp=>`<div class="tip-card"><h5>${tp.judul}</h5><ol>${tp.langkah.map(l=>`<li>${l}</li>`).join("")}</ol></div>`).join("");
+  $("r-motivasi").textContent=D.motivasi;
+  buildReport(r,D,S2);
+  kirimKeGS();
+}
+
+function buildReport(r,D,S2){
+  const label={S:"Sanguinis",K:"Koleris",M:"Melankolis",P:"Plegmatis"};
+  const col={S:"#E9A23B",K:"#D95B4E",M:"#4E6FBE",P:"#5AA46C"};
+  $("print-report").innerHTML=`
+  <div class="pr-head">
+    <div><h1>LAPORAN HASIL ANGKET KEPRIBADIAN SISWA</h1>
+    <p>Layanan Bimbingan &amp; Konseling · Instrumen "Kenali Diri" (45 butir, skala SS–S–TS–STS)</p>
+    <p>Dasar teori: Tipologi Temperamen Hippocrates–Galenus (Florence Littauer, <i>Personality Plus</i>) &amp; Tipologi Kepribadian Hans J. Eysenck</p></div>
+    <div style="text-align:right"><b style="font-size:22px;color:${D.hex}">${D.nama.toUpperCase()}</b><br><span style="font-size:11px">${D.julukan}</span></div>
+  </div>
+  <table class="pr-id"><tr>
+    <td class="l">Nama Panggilan</td><td><b>${escHtml(ident.n)}</b></td>
+    <td class="l">Kelas / No. Absen</td><td>${escHtml(ident.k)} / ${escHtml(ident.a)}</td></tr>
+    <tr><td class="l">Tanggal Pelaksanaan</td><td>${tglIndo(ident.t)}</td>
+    <td class="l">Tipe Dominan / Pendukung</td><td><b style="color:${D.hex}">${D.nama}</b> / <span style="color:${S2.hex}">${S2.nama}</span></td>
+  </tr></table>
+
+  <div class="pr-sec"><h3>A. Profil Skor Temperamen</h3>
+    <div class="pr-bars">${r.order.map(c=>`<div class="bar-row" style="display:grid;grid-template-columns:90px 1fr 40px;gap:8px;align-items:center"><b>${label[c]}</b><div class="bar-track" style="border-radius:99px;overflow:hidden"><div style="height:11px;width:${r.temp[c]}%;background:${col[c]};border-radius:99px"></div></div><span>${r.temp[c]}%</span></div>`).join("")}</div>
+  </div>
+
+  <div class="pr-sec"><h3>B. Gambaran Diri</h3>
+    <p>${D.desc}</p>
+    <p style="margin-top:5px">${D.desc2}</p>
+    <p style="margin-top:5px">Sebagai pendukung, sisi <b>${S2.nama}</b>-mu menambahkan: ${S2.desc.charAt(0).toLowerCase()+S2.desc.slice(1)}</p>
+  </div>
+
+  <div class="pr-sec"><h3>C. Karakter, Kelebihan &amp; Kekurangan</h3>
+    <div class="pr-cols">
+      <div class="pr-box"><h4>Ciri Karakter Utama</h4><ul>${D.karakter.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+      <div class="pr-box"><h4>Arah Energi &amp; Emosi (Eysenck)</h4><ul>
+        <li>Arah energi: <b>${r.ei}</b> (skor ${r.ePct}%)</li>
+        <li>Kestabilan emosi: <b>${r.st}</b> (skor ${r.stabPct}%)</li>
+        <li>Kesesuaian dua teori: <b>${r.kons}</b></li></ul></div>
+      <div class="pr-box"><h4>💪 Kelebihan</h4><ul>${D.plus.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+      <div class="pr-box"><h4>🌱 Kekurangan / Area Pengembangan</h4><ul>${D.minus.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+    </div>
+  </div>
+
+  <div class="pr-sec"><h3>D. Langkah Kecil untuk Berkembang</h3>
+    ${D.tips.map(tp=>`<div style="margin-bottom:7px"><b style="font-size:11.5px;color:#0D5F58">${tp.judul}</b><ol style="padding-left:18px;font-size:11px;margin-top:2px">${tp.langkah.map(l=>`<li style="margin-bottom:1px">${l}</li>`).join("")}</ol></div>`).join("")}
+  </div>
+
+  <div class="pr-sec"><h3>E. Pesan Motivasi</h3>
+    <p style="font-style:italic">${D.motivasi}</p>
+  </div>
+
+  <div class="pr-sec"><h3>F. Cara Belajar &amp; Peran yang Cocok</h3>
+    <div class="pr-cols">
+      <div class="pr-box"><h4>Gaya belajar yang mendukung</h4><p style="font-size:11px">${D.belajar}</p></div>
+      <div class="pr-box"><h4>Peran/kegiatan yang cocok</h4><p style="font-size:11px">${D.peran}</p></div>
+    </div>
+  </div>
+
+  <div class="pr-sec"><h3>G. Kompas Kepribadian</h3>
+    <div style="text-align:center">${kompasSVG(r.ePct,r.stabPct,D.hex,280)}</div>
+  </div>
+
+  <p style="font-size:10px;color:#666;margin-top:6px"><i>Catatan: hasil ini adalah gambaran kecenderungan, bukan vonis. Setiap orang memiliki campuran keempat tipe, dan kepribadian dapat berkembang. Diskusikan hasil ini dengan Guru BK untuk pemaknaan lebih lanjut.</i></p>
+
+  <div class="pr-foot">
+    <span>Data tersimpan otomatis di sistem BK · Dicetak: ${tglIndo(ident.t)}</span>
+    <div class="ttd">Mengetahui, Guru BK<div class="sp"></div>( ............................................ )</div>
+  </div>`;
+}
+</script>
+</body>
+</html>
